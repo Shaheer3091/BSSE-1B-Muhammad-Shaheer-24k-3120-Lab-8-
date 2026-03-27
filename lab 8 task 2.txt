@@ -1,0 +1,66 @@
+interface Communication {
+    void connect(String network);
+}
+
+interface PowerManagement {
+    void powerOn();
+    void powerOff();
+    void checkBattery();
+}
+
+class Printer implements Communication, PowerManagement {
+
+    public void connect(String network) {
+        System.out.println("Printer connected to " + network);
+    }
+
+    public void powerOn() {
+        System.out.println("Printer powered on.");
+    }
+
+    public void powerOff() {
+        System.out.println("Printer powered off.");
+    }
+
+    public void checkBattery() {
+        System.out.println("Printer battery is 80%");
+    }
+}
+
+class Scanner implements Communication, PowerManagement {
+
+    public void connect(String network) {
+        System.out.println("Scanner connected to " + network);
+    }
+
+    public void powerOn() {
+        System.out.println("Scanner powered on.");
+    }
+
+    public void powerOff() {
+        System.out.println("Scanner powered off.");
+    }
+
+    public void checkBattery() {
+        System.out.println("Scanner battery is 75%");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Printer p = new Printer();
+        p.connect("Office WiFi");
+        p.powerOn();
+        p.checkBattery();
+        p.powerOff();
+
+        System.out.println();
+
+        Scanner s = new Scanner();
+        s.connect("Office WiFi");
+        s.powerOn();
+        s.checkBattery();
+        s.powerOff();
+    }
+}

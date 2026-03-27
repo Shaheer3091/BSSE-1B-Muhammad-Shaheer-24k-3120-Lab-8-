@@ -1,0 +1,120 @@
+class Vehicle {
+    String vehicleID;
+    String brand;
+    int speed;
+    String fuelType;
+
+    public void start() {
+        System.out.println("Vehicle has started");
+    }
+
+    public void stop() {
+        System.out.println("Vehicle has stopped");
+    }
+
+    public void displayInfo() {
+        System.out.println("Vehicle ID: " + vehicleID);
+        System.out.println("Brand: " + brand);
+        System.out.println("Speed: " + speed);
+        System.out.println("Fuel Type: " + fuelType);
+    }
+}
+
+class Car extends Vehicle {
+    public void openSunroof() {
+        System.out.println("Sunroof opened.");
+    }
+
+    public void activateCruiseControl() {
+        System.out.println("Cruise control activated.");
+    }
+}
+
+class Truck extends Vehicle {
+    public void loadCargo(int weight) {
+        System.out.println("Cargo loaded: " + weight + " kg");
+    }
+
+    public void unloadCargo() {
+        System.out.println("Cargo unloaded.");
+    }
+}
+
+class Motorbike extends Vehicle {
+    public void popWheelie() {
+        System.out.println("Popping a wheelie!");
+    }
+
+    public void enableABS() {
+        System.out.println("ABS enabled.");
+    }
+}
+
+class Bus extends Vehicle {
+    public void pickPassengers(int count) {
+        System.out.println("Passengers picked: " + count);
+    }
+
+    public void dropPassengers() {
+        System.out.println("Passengers dropped.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Car c = new Car();
+        c.vehicleID = "C1";
+        c.brand = "Toyota";
+        c.speed = 120;
+        c.fuelType = "Petrol";
+
+        c.start();
+        c.displayInfo();
+        c.openSunroof();
+        c.activateCruiseControl();
+        c.stop();
+
+        System.out.println();
+
+        Truck t = new Truck();
+        t.vehicleID = "T1";
+        t.brand = "Hino";
+        t.speed = 80;
+        t.fuelType = "Diesel";
+
+        t.start();
+        t.displayInfo();
+        t.loadCargo(5000);
+        t.unloadCargo();
+        t.stop();
+
+        System.out.println();
+
+        Motorbike m = new Motorbike();
+        m.vehicleID = "M1";
+        m.brand = "Honda";
+        m.speed = 100;
+        m.fuelType = "Petrol";
+
+        m.start();
+        m.displayInfo();
+        m.popWheelie();
+        m.enableABS();
+        m.stop();
+
+        System.out.println();
+
+        Bus b = new Bus();
+        b.vehicleID = "B1";
+        b.brand = "Daewoo";
+        b.speed = 90;
+        b.fuelType = "Diesel";
+
+        b.start();
+        b.displayInfo();
+        b.pickPassengers(40);
+        b.dropPassengers();
+        b.stop();
+    }
+}
